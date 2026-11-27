@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "central-de-salas-mcp"
+version = "1.0.0"
+description = "Servidor MCP da central de salas da Hill Valley Tech"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp==2.3.0",
+    "fastapi==0.165.0",
+    "uvicorn==0.54.0",
+    "pydantic==2.14.4",
+]
+
+[tool.setuptools]
+py-modules = ["main"]

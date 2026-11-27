@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agente-central-de-salas"
+version = "1.0.0"
+description = "Agente A2A da central de salas, host MCP por dentro"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp==2.3.0",
+    "fastapi==0.165.0",
+    "uvicorn==0.54.0",
+    "httpx==0.29.0",
+]
+
+[tool.setuptools]
+py-modules = ["main"]
