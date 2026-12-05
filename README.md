@@ -114,7 +114,7 @@ Na continuação, `_send_message` recebe `taskId` e o texto `escolha=<valor>`, e
 Saída completa da última execução, com os dois processos recém-iniciados:
 
 ```text
-trace-id desta execucao: 1cc8c8254ff2d4c95ca4f2c793b0bf1b
+trace-id desta execucao: 894113479898c1c4296932a80558a10c
 procure esse valor no stderr do servidor MCP para conferir a propagacao do traceparent.
 
 PASS 01 tools/list traz as tres tools
