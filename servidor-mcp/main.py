@@ -148,7 +148,7 @@ def _validar_pedido(sala: str, inicio: str, fim: str) -> tuple[datetime, datetim
 
     inicio_local = inicio_dt.astimezone(FUSO_SAO_PAULO)
     fim_local = fim_dt.astimezone(FUSO_SAO_PAULO)
-    if inicio_local.time() < JANELA_INICIO or fim_local.time() > JANELA_FIM:
+    if not (JANELA_INICIO <= inicio_local.time() <= JANELA_FIM and JANELA_INICIO <= fim_local.time() <= JANELA_FIM):
         raise ToolError(ERRO_JANELA)
 
     if fim_dt - inicio_dt > DURACAO_MAXIMA:

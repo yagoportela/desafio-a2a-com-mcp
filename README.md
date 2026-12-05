@@ -12,7 +12,7 @@ Os dados de `dados/`, o validador e os exemplos de wire não foram alterados. As
 A partir de um clone limpo, na raiz do repositório:
 
 ```bash
-git clone <URL_DO_SEU_FORK>
+git clone https://github.com/yagoportela/desafio-a2a-com-mcp.git
 cd desafio-a2a-com-mcp
 
 python3 -m venv .venv
@@ -29,13 +29,13 @@ python3 -m pip install -e ./servidor-mcp -e ./agente
 > python -m pip install --upgrade pip
 > python -m pip install -e .\servidor-mcp -e .\agente
 > python -c "import secrets; print(secrets.token_hex(32))" > .request-state-secret
-> $env:REQUEST_STATE_SECRET = Get-Content .request-state-secret
 >
-> # terminal 1
+> # terminal 1 (na raiz do repositorio, com o .venv ativo)
+> $env:REQUEST_STATE_SECRET = Get-Content .request-state-secret
 > python servidor-mcp/main.py
 > # terminal 2 (em outro PowerShell, ative o .venv de novo)
 > python agente/main.py
-> # terminal 3
+> # terminal 3 (em outro PowerShell, ative o .venv de novo)
 > python validador/validar.py --agente http://localhost:7300 --mcp http://localhost:7301
 > ```
 
@@ -76,7 +76,7 @@ O agente sobe em `http://localhost:7300`, com o card em `/.well-known/agent-card
 python3 validador/validar.py --agente http://localhost:7300 --mcp http://localhost:7301
 ```
 
-Rode com os dois processos recém-iniciados: as reservas são em memória e uma execução anterior altera o estado da seguinte.
+Rode com os dois processos recém-iniciados: as reservas são em memória e uma execução anterior altera o estado da seguinte. Se for repetir o fluxo manual depois do validador (por exemplo, o pedido de `sala-garagem` das 14h às 15h), reinicie os dois processos antes, para voltar ao estado inicial de `dados/reservas.json`.
 
 ### Teste de restart do servidor MCP
 
@@ -112,7 +112,7 @@ Na continuação, `_send_message` recebe `taskId` e o texto `escolha=<valor>`, e
 Saída completa da última execução, com os dois processos recém-iniciados:
 
 ```text
-trace-id desta execucao: 6c35ce835daf57200b6ea7e605d9ca1a
+trace-id desta execucao: 1cc8c8254ff2d4c95ca4f2c793b0bf1b
 procure esse valor no stderr do servidor MCP para conferir a propagacao do traceparent.
 
 PASS 01 tools/list traz as tres tools
